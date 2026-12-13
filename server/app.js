@@ -1,0 +1,25 @@
+import express from "express"
+import userRouter from './routes/userRoute.js'
+import { errorHandler } from "./middlewares/errorMiddleware.js"
+import cors from 'cors'
+import projectRouter from "./routes/projectRoute.js"
+
+const app = express()
+
+app.use(express.json())
+// app.use(cors({
+//    origin: "http://localhost:5173"
+// }))
+
+
+app.get('/', (req, res) => {
+   res.status(200).json({status: true, message: "project connected"})
+})  
+
+app.use('/api/user', userRouter)
+app.use('/api/projects', projectRouter)
+
+app.use(errorHandler)
+
+
+export default app;
