@@ -3,6 +3,7 @@ import userRouter from './routes/userRoute.js'
 import { errorHandler } from "./middlewares/errorMiddleware.js"
 import cors from 'cors'
 import projectRouter from "./routes/projectRoute.js"
+import memberRouter from "./routes/membersRoute.js"
 
 const app = express()
 
@@ -18,6 +19,7 @@ app.get('/', (req, res) => {
 
 app.use('/api/user', userRouter)
 app.use('/api/projects', projectRouter)
+app.use('/api/projects/members', memberRouter)
 
 app.use(errorHandler)
 

@@ -10,7 +10,7 @@ const addMember = async (req, res, next) => {
     }
 
     if (req.user._id.toString() === userId) {
-      const error = new Error("owner cannot be addded as member");
+      const error = new Error("Owner cannot be addded as member");
       error.statusCode = 400;
       throw error;
     }
@@ -47,7 +47,24 @@ const getMembers = async (req, res, next) => {
 
 const deleteMember = async (req, res, next) => {
   try {
+    const {id, userId} = req.params
+   if (!userId || !id) {
+      const error = new Error("Missing member or project");
+      error.statusCode = 400;
+      throw error;
+    }
+ 
+    const deleteMember = await Project.findOneAndDelete({_id: id, owner: req.user._id}, {$pull: {members: userId}})
+    if (!deleteMember) {
+      const error = new Error("Member not found in this project");
+      error.statusCode = 404;
+      throw error;
+    }
+    res.status(200).json({status: true})
   } catch (error) {
     next(error);
   }
 };
+
+
+export {addMember, getMembers, deleteMember}
