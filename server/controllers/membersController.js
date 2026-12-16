@@ -16,7 +16,7 @@ const addMember = async (req, res, next) => {
     }
 
     const members = await Project.findOneAndUpdate(
-      { _id: req.params.id, owner: req.user._id },
+      { _id: req.params.id, owner: req.user._Id },
       { $addToSet: { members: userId } },
       { new: true },
     )
