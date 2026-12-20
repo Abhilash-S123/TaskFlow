@@ -23,6 +23,24 @@ const addProject = async (req, res, next) => {
   }
 };
 
+const getProject = async (req, res, next) => {
+   try {
+    const projects = await Project.find({ $or: [
+                { owner: req.user._id },
+                { members: req.user._id }
+            ]})
+
+        if (!projects) {
+      const error = new Error("Project not found");
+      error.statusCode = 404;
+      throw error;
+       res.status(200).json({ status: true, projects });
+    }
+   } catch (error) {
+     next(error)
+   }
+}
+
 const getProjectById = async (req, res, next) => {
   try {
     const project = await Project.findById(req.params.id)

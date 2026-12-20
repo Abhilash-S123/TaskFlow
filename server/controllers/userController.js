@@ -6,6 +6,8 @@ import "dotenv/config";
 const signup = async (req, res, next) => {
   try {
     const { email, userName, password } = req.body;
+    console.log('data',email, userName, password);
+    
     if (!email || !userName || !password) {
       const error = new Error("Missing credentials");
       error.statusCode = 400;
@@ -35,7 +37,7 @@ const signup = async (req, res, next) => {
     delete userData.password;
 
     res.status(201).json({
-      success: true,
+      status: true,
       userData: userData,
       token,
       message: "Account created successfully",
@@ -65,7 +67,7 @@ console.log(password, user.password);
     
     const userId = user._id
     const token = jwt.sign({userId}, process.env.JWT_SECRET);
-    res.json({ success: true, token, message: "Login successful" });
+    res.json({ status: true, token, message: "Login successful" });
 
   } catch (error) {
     next(error);

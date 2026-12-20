@@ -1,9 +1,10 @@
-export const errorHandler = (err, req, res, next) => {
-  console.log('statuscode', err.statusCode);
+export const errorHandler = (error, req, res, next) => {
+  console.log('statuscode', error.statusCode);
+  console.log('message', error.message);
   
-  const statuscode = err.statusCode || 500;
+  const statuscode = error.statusCode || 500;
 
   res
     .status(statuscode)
-    .json({ success: false, message: err.message || "Internal server error" });
+    .json({ success: false, message: error.message || "Internal server error" });
 };
