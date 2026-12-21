@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { createContext } from 'react'
 import axios from 'axios'
+import { useEffect } from 'react'
 
  export const AppContext = createContext()
 
@@ -11,6 +12,14 @@ axios.defaults.baseURL = backendurl;
 
 const [token, setToken] = useState('')
 const value = {axios, setToken}
+
+useEffect(() => {
+  const token = localStorage.getItem('token')
+  if(token) {
+    setToken(token)
+    axios.defaults.headers.common['token'] = token
+  }
+}, [])
   return (
     <>
        <AppContext.Provider value={value}>

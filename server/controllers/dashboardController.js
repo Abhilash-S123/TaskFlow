@@ -2,6 +2,8 @@ import Project from "../models/projectModel.js"
 import Task from "../models/taskModel.js"
 
 const getDashboard = async (req, res, next) => {
+  
+    
     try {
         const projects = await Project.find({
             $or:[
@@ -30,13 +32,14 @@ const getDashboard = async (req, res, next) => {
             assignee: {$in: projectIds},
             status: 'In-progress'
         })
-        res.status(200).json({
+        const count = {
             tasksCount,
             pendingCount,
             completedCount,
             inProgressCount,
             totalProject: projects.length
-        })
+        }
+        res.status(200).json({status: true, count})
     } catch (error) {
         next(error)
     }
