@@ -5,7 +5,7 @@ import auth from '../middlewares/auth.js'
 
 const projectRouter = express.Router()
 
-projectRouter.post('/',auth, authourize('admin'), addProject)
+projectRouter.post('/',auth, addProject)
 projectRouter.get('/',auth, getProjects)
 projectRouter.get('/:id',auth, getProjectById)
 projectRouter.put('/add/:id',auth, authourize('admin'), updateProjectById)

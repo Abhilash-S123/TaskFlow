@@ -1,26 +1,36 @@
-import React from "react";
+import React, { useContext, useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
+import { AppContext } from "../context/AppProvider";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 const Project = () => {
-  const projects = [
-    {
-      _id: 1,
-      name: "Website Development",
-      description: "Developing a responsive company website using MERN stack.",
-      members: 3,
-      deadline: "30 Dec 2026"
-    },
-    {
-      _id: 2,
-      name: "E-commerce Application",
-      description:
-        "Building an online shopping platform with payment integration.",
-      members: 4,
-      deadline: "05 Jan 2027",
-     
-    },
-  ];
+  const navigate = useNavigate();
+  const { axios } = useContext(AppContext);
+
+  const [loading, setLoading] = useState(true);
+  const [projects, setProjects] = useState([]);
+
+  useEffect(() => {
+    const handleProjets = async () => {
+      try {
+        const { data } = await axios.get("/api/projects");
+        console.log("data:", data);
+        if (data.status) {
+          setProjects(data.projects);
+        }
+      } catch (error) {
+        toast.error(error.response.data.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+    handleProjets();
+  }, []);
+
+  if (loading) return <p className="text-center mt-5">Loading projects...</p>;
+
   return (
     <>
       <Navbar />
@@ -58,13 +68,102 @@ const Project = () => {
 
                       <hr />
 
-                      <button className="btn btn-outline-primary btn-sm w-100">
+                      <button
+                        className="btn btn-outline-primary btn-sm w-100"
+                        onClick={() => navigate(`/project/${project._id}`)}
+                      >
                         View Project
                       </button>
                     </div>
                   </div>
                 </div>
               ))}
+            </div>
+
+            <div className="container py-4">
+              <div className="mb-4">
+                <h3 className="fw-bold">Create Project</h3>
+                <p className="text-muted">
+                  Add a new project to your workspace.
+                </p>
+              </div>
+
+              <div className="card border-0 shadow-sm">
+                <div className="card-body p-4 p-md-5">
+                  <form>
+                    <div className="mb-4">
+                      <label className="form-label fw-semibold">
+                        Project Name
+                      </label>
+
+                      <input
+                        type="text"
+                        name="name"
+                        className="form-control"
+                        placeholder="Enter project name"
+                        // value={form.name}
+                        // onChange={handleChange}
+                        required
+                      />
+                    </div>
+
+                    <div className="mb-4">
+                      <label className="form-label fw-semibold">
+                        Description
+                      </label>
+
+                      <textarea
+                        name="description"
+                        className="form-control"
+                        rows="4"
+                        placeholder="Describe your project"
+                        // value={form.description}
+                        // onChange={handleChange}
+                        required
+                      />
+                    </div>
+
+                    <div className="row">
+                      <div className="col-md-6 mb-4">
+                        <label className="form-label fw-semibold">
+                          Start Date
+                        </label>
+
+                        <input
+                          type="date"
+                          name="startDate"
+                          className="form-control"
+                          // value={form.startDate}
+                          // onChange={handleChange}
+                          required
+                        />
+                      </div>
+
+                      <div className="col-md-6 mb-4">
+                        <label className="form-label fw-semibold">
+                          End Date
+                        </label>
+
+                        <input
+                          type="date"
+                          name="endDate"
+                          className="form-control"
+                          // value={form.endDate}
+                          // onChange={handleChange}
+                          // min={form.startDate || undefined}
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div className="d-flex justify-content-end gap-2">
+                      <button type="submit" className="btn btn-primary px-4">
+                        Create Project
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
             </div>
           </main>
         </div>
