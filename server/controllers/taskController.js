@@ -2,8 +2,8 @@ import Task from "../models/taskModel.js";
 
 const addTask = async (req, res, next) => {
   try {
-    const { title, description, dueDate } = req.body;
-    if (!title || !description || !dueDate) {
+    const { title, description, dueDate, assignee } = req.body;
+    if (!title || !description || !dueDate || ! assignee) {
       const error = new Error("Missing required data");
       error.statusCode = 400;
       throw error;
@@ -15,9 +15,9 @@ const addTask = async (req, res, next) => {
       dueDate,
       owner: req.user._id,
       project: req.params.id,
-      assignee: req.params.member,
+      assignee
     });
-    res.status(201).json({ status: true });
+    res.status(201).json({ status: true, message: "Task added successfully", task});
   } catch (error) {
     next(error);
   }

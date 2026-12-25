@@ -3,25 +3,25 @@ import User from "../models/userModel.js";
 
 const addProject = async (req, res, next) => {
   try {
-    const { name, description, startDate, endDate } = req.body;
-    if (!name || !description) {
+    const { proName, proDes, startDate, endDate } = req.body;
+    if (!proName || !proDes) {
       const error = new Error("Missing required data");
       error.statusCode = 400;
       throw error;
     }
     const projectOwner = req.user._id;
     const project = await Project.create({
-      name,
-      description,
+      name:proName,
+      description: proDes,
       owner: projectOwner,
       members : [],
       startDate,
       endDate,
     });
 
-    await User.findOneAndUpdate({_id : req.user._id}, {role: 'admin'})
-
+    await User.findOneAndUpdate({_id : req.user._id}, {role: 'admin'}) 
     res.status(201).json({ status: true, message: 'Project created successfully', project });
+     
   } catch (error) {
     next(error);
   }
@@ -51,7 +51,7 @@ const getProjectById = async (req, res, next) => {
       .populate("members");
     if (!project) {
       const error = new Error("Project not found");
-      error.statusCode = 404;
+      error.statusCode = 404; 
       throw error;
     }
     res.status(200).json({ status: true, project });

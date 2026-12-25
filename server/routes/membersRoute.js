@@ -5,9 +5,9 @@ import auth from '../middlewares/auth.js'
 
 const memberRouter = express.Router()
 
-memberRouter.post('/',auth, authourize('admin'), addMember)
+memberRouter.post('/:id',auth, authourize('admin'), addMember)
 memberRouter.get('/:id',auth, getMembers)
-memberRouter.post('/:id/:userId',auth, authourize('admin'), deleteMember)
+memberRouter.delete('/:id/:userId',auth, authourize('admin'), deleteMember)
 
 
 export default memberRouter

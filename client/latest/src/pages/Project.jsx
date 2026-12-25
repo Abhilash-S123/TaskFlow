@@ -11,9 +11,37 @@ const Project = () => {
 
   const [loading, setLoading] = useState(true);
   const [projects, setProjects] = useState([]);
+  const [proName, setProjectName] = useState("");
+  const [proDes, setProjectDes] = useState("");
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
 
-  useEffect(() => {
-    const handleProjets = async () => {
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const { data } = await axios.post("/api/projects", {
+        proName,
+        proDes,
+        endDate,
+        startDate,
+      });
+      if (data.status) {
+        toast.success(data.message);
+        console.log("proj:", data.project);
+
+        const proj = data.project;
+        setProjects([...projects, { ...proj }]);
+        setProjectName("");
+        setProjectDes("");
+        setStartDate("");
+        setEndDate("");
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message);
+    }
+  };
+
+  const handleProjets = async () => {
       try {
         const { data } = await axios.get("/api/projects");
         console.log("data:", data);
@@ -26,6 +54,8 @@ const Project = () => {
         setLoading(false);
       }
     };
+    
+  useEffect(() => {
     handleProjets();
   }, []);
 
@@ -90,7 +120,7 @@ const Project = () => {
 
               <div className="card border-0 shadow-sm">
                 <div className="card-body p-4 p-md-5">
-                  <form>
+                  <form onSubmit={handleSubmit}>
                     <div className="mb-4">
                       <label className="form-label fw-semibold">
                         Project Name
@@ -101,8 +131,8 @@ const Project = () => {
                         name="name"
                         className="form-control"
                         placeholder="Enter project name"
-                        // value={form.name}
-                        // onChange={handleChange}
+                        value={proName}
+                        onChange={(e) => setProjectName(e.target.value)}
                         required
                       />
                     </div>
@@ -117,8 +147,8 @@ const Project = () => {
                         className="form-control"
                         rows="4"
                         placeholder="Describe your project"
-                        // value={form.description}
-                        // onChange={handleChange}
+                        value={proDes}
+                        onChange={(e) => setProjectDes(e.target.value)}
                         required
                       />
                     </div>
@@ -133,8 +163,8 @@ const Project = () => {
                           type="date"
                           name="startDate"
                           className="form-control"
-                          // value={form.startDate}
-                          // onChange={handleChange}
+                          value={startDate}
+                          onChange={(e) => setStartDate(e.target.value)}
                           required
                         />
                       </div>
@@ -148,9 +178,8 @@ const Project = () => {
                           type="date"
                           name="endDate"
                           className="form-control"
-                          // value={form.endDate}
-                          // onChange={handleChange}
-                          // min={form.startDate || undefined}
+                          value={endDate}
+                          onChange={(e) => setEndDate(e.target.value)}
                           required
                         />
                       </div>

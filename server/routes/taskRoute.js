@@ -5,7 +5,7 @@ import { authourize } from '../middlewares/authourize.js'
 
 const taskRouter = express.Router()
 
-taskRouter.post('/:id/:member', auth, authourize('admin'), addTask)
+taskRouter.post('/:id/member', auth, authourize('admin'), addTask)
 taskRouter.get('/:id', auth, getTasks)
 taskRouter.post('/:id', auth, getTask)
 taskRouter.put('/:id', auth, authourize('admin'), updateTask)

@@ -48,7 +48,8 @@ const getDashboard = async (req, res, next) => {
 
 const getProjectProgress = async (req, res, next) => {
     try {
-        // Check whether user has access to this project
+       console.log('hi');
+       
         const project = await Project.findOne({
             _id: req.params.id,
             $or: [
@@ -73,7 +74,7 @@ const getProjectProgress = async (req, res, next) => {
             status: "Completed"
         });
 
-        // Calculate progress
+        
         const progress = totalTasks === 0
             ? 0
             : Math.round((completedTasks / totalTasks) * 100);
