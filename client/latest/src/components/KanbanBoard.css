@@ -1,0 +1,84 @@
+
+.kanban-board {
+  margin-top: 15px;
+}
+
+.kanban-column {
+  background: #f5f6fa;
+  padding: 16px;
+  border-radius: 10px;
+  min-height: 450px;
+}
+
+.kanban-column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.kanban-column-header h6 {
+  font-weight: 700;
+  margin: 0;
+}
+
+.kanban-column-header span {
+  background: #e2e5ea;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.kanban-task {
+  background: white;
+  padding: 16px;
+  border-radius: 9px;
+  margin-bottom: 14px;
+  border: 1px solid #e9ecef;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+}
+
+.kanban-task h6 {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.kanban-task p {
+  font-size: 13px;
+  color: #777;
+}
+
+.task-delete {
+  background: none;
+  border: none;
+  color: #dc3545;
+  font-size: 12px;
+}
+
+.priority {
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.priority-high {
+  background: #ffe1e1;
+  color: #dc3545;
+}
+
+.priority-medium {
+  background: #fff0cc;
+  color: #997000;
+}
+
+.priority-low {
+  background: #d9f5e5;
+  color: #198754;
+}
+
+.task-meta {
+  font-size: 12px;
+  color: #777;
+  line-height: 1.8;
+}

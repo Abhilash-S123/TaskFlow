@@ -3,6 +3,7 @@ import toast from "react-hot-toast";
 import { useParams } from "react-router-dom";
 import { AppContext } from "../context/AppProvider";
 import AddTask from "../components/AddTask";
+import KanbanBoard from "../components/KanbanBoard";
 
 const ProjectDetails = () => {
   const { axios } = useContext(AppContext);
@@ -68,13 +69,32 @@ const ProjectDetails = () => {
 
       if (data.status) {
         toast.success(data.message);
-        setEmail('')
+        setEmail("");
         handleFetch();
       }
     } catch (error) {
       toast.error(error.response?.data?.message || error.message);
     }
   };
+
+    const handleTask = async () => {
+    try {
+      const { data } = await axios.get(`/api/projects/members/${id}`, {
+        email,
+      });
+      console.log("data:", data);
+
+      if (data.status) {
+        toast.success(data.message);
+        setEmail("");
+        handleFetch();
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  
 
   useEffect(() => {
     handleFetch();
@@ -208,7 +228,7 @@ const ProjectDetails = () => {
           </div>
         </div>
 
-        Tasks
+        {/* Tasks
         <div className="col-lg-7">
           <div className="card border-0 shadow-sm h-100">
             <div className="card-body p-4">
@@ -219,7 +239,7 @@ const ProjectDetails = () => {
               
               </div>
 
-              {/* {project.tasks.map((task) => (
+              {project.tasks.map((task) => (
                 <div
                   key={task._id}
                   className="d-flex justify-content-between align-items-center border-bottom py-3"
@@ -238,10 +258,13 @@ const ProjectDetails = () => {
                     {task.status}
                   </span>
                 </div>
-              ))} */}
+              ))}
 
             </div>
           </div>
+        </div> */}
+        <div className="col-lg-7">
+          <KanbanBoard  />
         </div>
 
         <div className="container py-4">

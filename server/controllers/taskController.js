@@ -2,7 +2,7 @@ import Task from "../models/taskModel.js";
 
 const addTask = async (req, res, next) => {
   try {
-    const { title, description, dueDate, assignee } = req.body;
+    const { title, description, dueDate, assignee, status, priority } = req.body;
     if (!title || !description || !dueDate || ! assignee) {
       const error = new Error("Missing required data");
       error.statusCode = 400;
@@ -15,7 +15,9 @@ const addTask = async (req, res, next) => {
       dueDate,
       owner: req.user._id,
       project: req.params.id,
-      assignee
+      assignee,
+      status,
+      priority
     });
     res.status(201).json({ status: true, message: "Task added successfully", task});
   } catch (error) {
@@ -95,12 +97,13 @@ const updateStatus = async (req, res, next) => {
       { status },
       { new: true },
     );
-    res.status(200).json({ status: true, updatedTask });
+
     if (!updatedTask) {
-      const error = new Error("task not found");
+      const error = new Error("This task not assigned to you");
       error.statusCode = 404;
       throw error;
     }
+    res.status(200).json({ status: true, message: "Task updated successfully", updatedTask });
   } catch (error) {
     next(error);
   }
@@ -119,7 +122,7 @@ const deleteTask = async (req, res, next) => {
       error.statusCode = 404;
       throw error;
     }
-    res.status(200).json({ status: true });
+    res.status(200).json({ status: true, message: "Task deleted successfully" });
   } catch (error) {
     next(error);
   }

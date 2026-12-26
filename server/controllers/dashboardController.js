@@ -15,21 +15,21 @@ const getDashboard = async (req, res, next) => {
         const projectIds = projects.map((project) => project._id)
 
         const tasksCount = await Task.countDocuments({
-            assignee: {$in: projectIds}
+            project: {$in: projectIds}
         })
 
         const pendingCount = await Task.countDocuments({
-            assignee: {$in: projectIds},
+            project: {$in: projectIds},
             status: 'Pending'
         })
 
         const completedCount = await Task.countDocuments({
-            assignee: {$in: projectIds},
+            project: {$in: projectIds},
             status: 'Completed'
         })
 
         const inProgressCount = await Task.countDocuments({
-            assignee: {$in: projectIds},
+            project: {$in: projectIds},
             status: 'In-progress'
         })
         const count = {

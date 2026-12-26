@@ -92,8 +92,8 @@ const Project = () => {
                       <p className="text-muted small">{project.description}</p>
 
                       <div className="d-flex justify-content-between small text-muted mb-3">
-                        <span>{project.members} Members</span>
-                        <span>Due: {project.deadline}</span>
+                        {/* <span>{project.members} Members</span> */}
+                        <span>Due: {project.endDate}</span>
                       </div>
 
                       <hr />

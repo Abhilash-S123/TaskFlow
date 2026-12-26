@@ -19,13 +19,16 @@ function AddTask({ members = [] }) {
     dueDate: "",
   });
 
-  const handleChange = (e) => {
+   
+  const handleChange = (e) => { 
     setForm({...form, [e.target.name] : e.target.value})
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true)
+    console.log(form);
+    
     const taskData = {
       ...form,
       project: id,

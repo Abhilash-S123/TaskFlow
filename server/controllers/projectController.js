@@ -31,7 +31,7 @@ const getProjects = async (req, res, next) => {
   try {
     const projects = await Project.find({
       $or: [{ owner: req.user._id }, { members: req.user._id }],
-    });
+    }).populate('members')
 
     // if (projects.length === 0) {
     //   const error = new Error("Projects not found");
