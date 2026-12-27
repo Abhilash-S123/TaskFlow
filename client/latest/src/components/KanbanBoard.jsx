@@ -1,98 +1,100 @@
-
+import toast from "react-hot-toast";
 import "./KanbanBoard.css";
+import { useContext } from "react";
+import { AppContext } from "../context/AppProvider";
+import { useState } from "react";
 
-const KanbanBoard = () => {
-  const columns = [
-    {
-      title: "Pending",
-      count: 2,
-      tasks: [
-        {
-          title: "Design Login Page",
-          description: "Create a responsive login page.",
-          priority: "High",
-          assignee: "Abhilash",
-          dueDate: "28 Dec 2026",
-        },
-        {
-          title: "Create Navbar",
-          description: "Build the main navigation bar.",
-          priority: "Medium",
-          assignee: "Rahul",
-          dueDate: "29 Dec 2026",
-        },
-      ],
-    },
-    {
-      title: "In Progress",
-      count: 1,
-      tasks: [
-        {
-          title: "Develop Dashboard",
-          description: "Create dashboard with project statistics.",
-          priority: "High",
-          assignee: "Abhilash",
-          dueDate: "30 Dec 2026",
-        },
-      ],
-    },
-    {
-      title: "Completed",
-      count: 1,
-      tasks: [
-        {
-          title: "Setup Backend",
-          description: "Configure Express and MongoDB.",
-          priority: "Low",
-          assignee: "Rahul",
-          dueDate: "25 Dec 2026",
-        },
-      ],
-    },
-  ];
+const KanbanBoard = ({ tasks, handleTasks }) => {
+  const { axios } = useContext(AppContext);
+
+  const [status, setStatus] = useState("");
+
+  const handleDelete = async (id) => {
+    try {
+      const { data } = await axios.delete(
+        `/api/projects/members/task/delete/${id}`,
+      );
+
+      if (data.status) {
+        toast.success(data.message);
+        handleTasks();
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  const handleUpdateStatus = async (id) => {
+    try {
+      const { data } = await axios.patch(
+        `/api/projects/members/task/update/${id}`,
+        { status },
+      );
+
+      if (data.status) {
+        toast.success(data.message);
+        handleTasks();
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
 
   return (
     <div className="kanban-board row g-3">
-      {columns.map((column) => (
-        <div className="col-lg-4 " key={column.title}>
+      {tasks.map((task) => (
+        <div className="col-lg-4 " key={task._id}>
           <div className="kanban-column">
-
-            <div className="kanban-column-header">
-              <h6>{column.title}</h6>
-              <span>{column.count}</span>
-            </div>
-
-            {column.tasks.map((task, index) => (
-              <div className="kanban-task" key={index}>
-                <div className="d-flex justify-content-between">
-                  <h6>{task.title}</h6>
-                  <button className="task-delete">Delete</button>
-                </div>
-
-                <p>{task.description}</p>
-
-                <span className={`priority priority-${task.priority.toLowerCase()}`}>
-                  {task.priority}
-                </span>
-
-                <div className="task-meta mt-3">
-                  <div>Assigned to: {task.assignee}</div>
-                  <div>Due date: {task.dueDate}</div>
-                </div>
-
-                <div className="mt-3">
-                  <label className="form-label small fw-semibold">
-                    Update Status
-                  </label>
-                  <select className="form-select form-select-sm">
-                    <option>Pending</option>
-                    <option>In-progress</option>
-                    <option>Completed</option>
-                  </select>
-                </div>
+            <div className="kanban-task">
+              <div className="d-flex justify-content-between">
+                <h6>{task.title}</h6>
+                <button
+                  onClick={() => handleDelete(task._id)}
+                  className="task-delete"
+                >
+                  Delete Task
+                </button>
               </div>
-            ))}
 
+              <p>{task.description}</p>
+
+              <span
+                className={`priority priority-${task.status.toLowerCase()}`}
+              >
+                {task.status}
+              </span>
+
+              <span
+                className={`priority priority-${task.priority.toLowerCase()}`}
+              >
+                {task.priority}
+              </span>
+
+              <div className="task-meta mt-3">
+                <div>Assigned to: {task.assignee.userName}</div>
+                <div>Due date: {task.dueDate}</div>
+              </div>
+
+              <div className="mt-3">
+                <label className="form-label small fw-semibold">
+                  Update Status
+                </label>
+                <select
+                  className="form-select form-select-sm"
+                  onChange={(e) => setStatus(e.target.value)}
+                >
+                  <option>Pending</option>
+                  <option>In-progress</option>
+                  <option>Completed</option>
+                </select>
+                <button
+                  onClick={() => handleUpdateStatus(task.assignee._id)}
+                  className="btn btn-outline-success mt-2"
+                >
+                  Update Task
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       ))}

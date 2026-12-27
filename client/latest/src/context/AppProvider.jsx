@@ -11,7 +11,8 @@ const backendurl = import.meta.env.VITE_BACKEND_URL;
 axios.defaults.baseURL = backendurl;
 
 const [token, setToken] = useState('')
-const value = {axios, token}
+const [user, setUser] = useState('')
+const value = {axios, token, user, setUser, setToken}
 
 useEffect(() => {
   const token = localStorage.getItem('token')

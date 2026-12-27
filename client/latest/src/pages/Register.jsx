@@ -4,7 +4,7 @@ import { AppContext } from "../context/AppProvider";
 import toast from "react-hot-toast";
 
 function Register() {
-  const { axios, setToken } = useContext(AppContext);
+  const { axios, setToken, setUser } = useContext(AppContext);
 
   const [userName, setUserName] = useState("");
   const [email, setEmail] = useState("");
@@ -13,7 +13,7 @@ function Register() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    console.log({ email, password, userName });
+
     try {
       const { data } = await axios.post("/api/user/signup", {
         email,
@@ -21,11 +21,10 @@ function Register() {
         userName,
       });
       if (data.status) {
-        setToken(data.token);
-        console.log(data);
-        
+        setToken(data.token);     
         axios.defaults.headers.common["token"] = data.token;
         localStorage.setItem("token", data.token);
+        setUser(data.userId)
         toast.success(data.message);
       }
     } catch (error) {

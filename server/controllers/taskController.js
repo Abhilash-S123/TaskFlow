@@ -27,7 +27,11 @@ const addTask = async (req, res, next) => {
 
 const getTasks = async (req, res, next) => {
   try {
-    const tasks = await Task.find({ project: req.params.id });
+    console.log('id', req.params.id);
+    
+    const tasks = await Task.find({ project: req.params.id }).populate("assignee")
+      .populate("owner")
+      .populate("project");;
     if (tasks.length === 0) {
       const error = new Error("tasks not found");
       error.statusCode = 404;
@@ -84,8 +88,13 @@ const updateTask = async (req, res, next) => {
 };
 
 const updateStatus = async (req, res, next) => {
+  console.log('idd', req.params.id);
+  
   try {
+    
+    
     const { status } = req.body;
+    console.log('status', status);
     if (!status) {
       const error = new Error("Missing required data");
       error.statusCode = 400;
@@ -93,7 +102,7 @@ const updateStatus = async (req, res, next) => {
     }
 
     const updatedTask = await Task.findOneAndUpdate(
-      { _id: req.parmas.id, assignee: req.user._id },
+      { _id: req.params.id, assignee: req.user._id },
       { status },
       { new: true },
     );
@@ -110,6 +119,7 @@ const updateStatus = async (req, res, next) => {
 };
 
 const deleteTask = async (req, res, next) => {
+     
   try {
     const deleteTask = await Task.findOneAndDelete({
       _id: req.params.id,

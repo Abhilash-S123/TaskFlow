@@ -11,22 +11,23 @@ import { AppContext } from './context/AppProvider'
 function App() {
 
 const {token} = useContext(AppContext)
-console.log(token);
+console.log('logouttoken' ,token);
 
   return (
     <>
-    
-   <Toaster/>
-   <Routes>
-      <Route path='/login' element={ <Login/> } ></Route>
-      <Route path='/register' element={<Register/>}></Route>
-      <Route path='/dashboard' element={token ? <Dashboard/> : <Login/>}></Route>
-      <Route path='/project' element={<Project/>}></Route>
-      <Route path='/project/:id' element={<ProjectDetails/>} ></Route>
-   </Routes>
-      
+      <Toaster />
+      <Routes>
+        <Route
+          path="/dashboard"
+          element={token ? <Dashboard /> : <Login />}
+        ></Route>
+        <Route path="/login" element={<Login />}></Route>
+        <Route path="/register" element={<Register />}></Route>
+        <Route path="/project" element={<Project />}></Route>
+        <Route path="/project/:id" element={<ProjectDetails />}></Route>
+      </Routes>
     </>
-  )
+  );
 }
 
 export default App

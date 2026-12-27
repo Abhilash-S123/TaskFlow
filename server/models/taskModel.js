@@ -8,7 +8,7 @@ const taskSchema = new mongoose.Schema({
     owner: {type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true},
     status: {type: String, enum: ['Pending', 'In-progress', 'Completed'], default: 'Pending'},
     priority: {type: String, enum: ['High', 'Medium', 'Low'], default: 'Medium'},
-    dueDate: {type: Date, required: true}
+    dueDate: {type: String, required: true}
 }, {timestamps: true});
 
 const Task = mongoose.model("Task", taskSchema);

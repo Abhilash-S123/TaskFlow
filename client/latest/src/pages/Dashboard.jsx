@@ -19,7 +19,7 @@ const Dashboard = () => {
     const handleFetch = async () => {
       try {
         const { data } = await axios.get("/api/dashboard");
-        console.log("data:", data);
+        
         if (data.status) {
           setDashboard(data.count);
         }

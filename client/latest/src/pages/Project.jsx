@@ -27,7 +27,7 @@ const Project = () => {
       });
       if (data.status) {
         toast.success(data.message);
-        console.log("proj:", data.project);
+      
 
         const proj = data.project;
         setProjects([...projects, { ...proj }]);
@@ -44,7 +44,7 @@ const Project = () => {
   const handleProjets = async () => {
       try {
         const { data } = await axios.get("/api/projects");
-        console.log("data:", data);
+       
         if (data.status) {
           setProjects(data.projects);
         }

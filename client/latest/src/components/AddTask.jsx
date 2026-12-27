@@ -3,13 +3,12 @@ import { useNavigate, useParams } from "react-router-dom";
 import { AppContext } from "../context/AppProvider";
 import toast from "react-hot-toast";
 
-function AddTask({ members = [] }) {
-  const navigate = useNavigate();
-  const {axios} = useContext(AppContext)
+function AddTask({ members = [], handleTasks }) {
+  const { axios } = useContext(AppContext);
   const { id } = useParams();
 
-  const [task, setTask] = useState({})
-  const [loading, setLoading] = useState(false)
+  const [task, setTask] = useState({});
+  const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
     title: "",
     description: "",
@@ -19,52 +18,55 @@ function AddTask({ members = [] }) {
     dueDate: "",
   });
 
-   
-  const handleChange = (e) => { 
-    setForm({...form, [e.target.name] : e.target.value})
-  }
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true)
-    console.log(form);
-    
+    setLoading(true);
+
     const taskData = {
       ...form,
       project: id,
     };
 
-    console.log(taskData);
-
     try {
-          const { data } = await axios.post(`/api/projects/members/task/${id}/member`, taskData);
-          console.log("data:", data);
-          if (data.status) {
-            setTask(data.task);         
-          }
-          toast.success(data.message)
-        } catch (error) {
-          toast.error(error.response?.data?.message || error.message);
-        } finally {
-          setLoading(false)
-        }
-      };
-    
-  
+      const { data } = await axios.post(
+        `/api/projects/members/task/${id}/member`,
+        taskData,
+      );
+
+      if (data.status) {
+        setTask(data.task);
+        handleTasks();
+        setForm({
+          title: "",
+          description: "",
+          assignee: "",
+          status: "Pending",
+          priority: "Medium",
+          dueDate: "",
+        });
+      }
+      toast.success(data.message);
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="container py-4">
       <div className="mb-4">
         <h3 className="fw-bold">Create Task</h3>
-        <p className="text-muted">
-          Add a new task to this project.
-        </p>
+        <p className="text-muted">Add a new task to this project.</p>
       </div>
 
       <div className="card border-0 shadow-sm">
         <div className="card-body p-4 p-md-5">
           <form onSubmit={handleSubmit}>
-
             <div className="mb-3">
               <label className="form-label fw-semibold">Task Title</label>
               <input
@@ -152,12 +154,14 @@ function AddTask({ members = [] }) {
             </div>
 
             <div className="d-flex justify-content-end gap-2">
-
-              <button type="submit" className="btn btn-primary px-4" disabled={loading} >
+              <button
+                type="submit"
+                className="btn btn-primary px-4"
+                disabled={loading}
+              >
                 Create Task
               </button>
             </div>
-
           </form>
         </div>
       </div>

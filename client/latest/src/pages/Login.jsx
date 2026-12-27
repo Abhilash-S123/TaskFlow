@@ -4,7 +4,7 @@ import { AppContext } from "../context/AppProvider";
 import toast from "react-hot-toast";
 
 function Login() {
-  const { axios, setToken } = useContext(AppContext);
+  const { axios, setToken, setUser } = useContext(AppContext);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -22,9 +22,10 @@ function Login() {
         axios.defaults.headers.common["token"] = data.token
         localStorage.setItem("token", data.token);
         toast.success(data.message);
+        setUser(data.userId)
       }
     } catch (error) {
-      toast.error(error.response.data.message);
+       toast.error(error.response?.data?.message || error.message);
     }
   };
 

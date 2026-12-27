@@ -39,6 +39,7 @@ const signup = async (req, res, next) => {
     res.status(201).json({
       status: true,
       userData: userData,
+      userId,
       token,
       message: "Account created successfully",
     });
@@ -67,7 +68,7 @@ console.log(password, user.password);
     
     const userId = user._id
     const token = jwt.sign({userId}, process.env.JWT_SECRET);
-    res.json({ status: true, token, message: "Login successful" });
+    res.json({ status: true, token, message: "Login successful", userId });
 
   } catch (error) {
     next(error);
