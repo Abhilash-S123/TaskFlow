@@ -17,13 +17,10 @@ console.log('logouttoken' ,token);
     <>
       <Toaster />
       <Routes>
-        <Route
-          path="/dashboard"
-          element={token ? <Dashboard /> : <Login />}
-        ></Route>
+        <Route  path="/dashboard" element={token ? <Dashboard /> : <Login />}></Route>
         <Route path="/login" element={<Login />}></Route>
         <Route path="/register" element={<Register />}></Route>
-        <Route path="/project" element={<Project />}></Route>
+        <Route path="/project" element={token ? <Project /> : <Login/>}></Route>
         <Route path="/project/:id" element={<ProjectDetails />}></Route>
       </Routes>
     </>

@@ -17,7 +17,7 @@ const ProjectDetails = () => {
   const [email, setEmail] = useState("");
   const [tasks, setTasks] = useState([]);
 
-  console.log('project', project);
+  console.log('userfrontend', user);
 
   const handleFetch = async () => {
     try {

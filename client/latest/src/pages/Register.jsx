@@ -1,9 +1,10 @@
 import { useContext, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { AppContext } from "../context/AppProvider";
 import toast from "react-hot-toast";
 
 function Register() {
+  const navigate = useNavigate()
   const { axios, setToken, setUser } = useContext(AppContext);
 
   const [userName, setUserName] = useState("");
@@ -83,7 +84,7 @@ function Register() {
             />
           </div>
 
-          <button type="submit" className="btn btn-primary w-100">
+          <button type="submit" onClick={() => navigate('/dashboard')} className="btn btn-primary w-100">
             Register Now
           </button>
         </form>

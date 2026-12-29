@@ -4,7 +4,7 @@ import "dotenv/config";
 
 const auth = async (req, res, next) => {
   try {
-     console.log("token", req.headers.token);
+     console.log("headerstoken", req.headers.token);
     const token = req.headers.token;
     console.log('token:', token);
 

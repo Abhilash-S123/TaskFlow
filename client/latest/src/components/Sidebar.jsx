@@ -4,21 +4,24 @@ import { NavLink } from "react-router-dom";
 import { AppContext } from "../context/AppProvider";
 
 function Sidebar() {
-   const { axios, setToken } = useContext(AppContext);
+  const { axios, setToken } = useContext(AppContext);
+
   const handleLogout = async () => {
-    try {
-      setToken("");
-      axios.defaults.headers.common["token"] = "";
-      localStorage.setItem("token", "");
-    } catch (error) {
-      toast.error(error.message);
+    const confirm = window.confirm("Are you sure you want to logout?");
+    console.log("confirm", confirm);
+
+    if (confirm === false) {
+      return;
     }
+
+    setToken("");
+    axios.defaults.headers.common["token"] = "";
+    localStorage.setItem("token", "");
   };
 
   const links = [
     { name: "Dashboard", path: "/dashboard" },
     { name: "Projects", path: "/project" },
-    { name: "Logout", path: "/login" },
   ];
 
   return (
@@ -29,10 +32,10 @@ function Sidebar() {
       <h6 className="text-secondary text-uppercase mb-3">Menu</h6>
 
       <ul className="nav nav-pills flex-column gap-2">
-        {links.map((link) => (
-          <li className="nav-item" key={link.path}>
+        {links.map((link, index) => (
+          <li className="nav-item" key={index}>
             <NavLink
-              onClick={handleLogout}
+              onClick={link.name}
               to={link.path}
               className={({ isActive }) =>
                 `nav-link ${isActive ? "active" : "text-dark"}`
@@ -42,6 +45,16 @@ function Sidebar() {
             </NavLink>
           </li>
         ))}
+
+        <li className="nav-item">
+          <button
+            type="button"
+            className="nav-link text-danger w-100 text-start"
+            onClick={handleLogout}
+          >
+            Logout
+          </button>
+        </li>
       </ul>
     </aside>
   );

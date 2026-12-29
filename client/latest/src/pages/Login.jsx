@@ -1,9 +1,10 @@
 import { useContext, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { AppContext } from "../context/AppProvider";
 import toast from "react-hot-toast";
 
 function Login() {
+  const navigate = useNavigate()
   const { axios, setToken, setUser } = useContext(AppContext);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -22,6 +23,8 @@ function Login() {
         axios.defaults.headers.common["token"] = data.token
         localStorage.setItem("token", data.token);
         toast.success(data.message);
+        console.log('userId', data.userId);
+        
         setUser(data.userId)
       }
     } catch (error) {
@@ -67,7 +70,7 @@ function Login() {
             />
           </div>
 
-          <button type="submit" className="btn btn-primary w-100">
+          <button onClick={() => navigate('/dashboard')} type="submit" className="btn btn-primary w-100">
             Login
           </button>
         </form>
